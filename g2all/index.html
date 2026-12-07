@@ -172,19 +172,19 @@
   <h1 class="header-title">GoldHEN Multi FW Host</h1>
   <div class="divider"></div>
 
-  <div id="msgs">Loading GoldHEN... Please Wait</div>
+  <div id="msgs">Detecting Firmware...</div>
 
   <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBox">
     <div class="progress-bar" id="progBar"></div>
   </div>
 
   <div class="progress-info">
-    <span id="stepText">Checking Firmware...</span>
+    <span id="stepText">Auto Firmware Detection</span>
     <span id="pctText">0%</span>
   </div>
 
   <div class="steps-box">
-    <div class="step-line" id="st1">1. Detecting Firmware &amp; Cache</div>
+    <div class="step-line" id="st1">1. Auto Detecting Firmware</div>
     <div class="step-line" id="st2">2. Loading Exploit Script</div>
     <div class="step-line" id="st3">3. Executing GoldHEN Payload</div>
   </div>
@@ -227,12 +227,12 @@
 
   function runGradualProgress(onDone) {
     var current = 10;
-    setProgress(current, "Detecting Firmware & Cache...", 1);
+    setProgress(current, "Auto Detecting Firmware...", 1);
 
     var iv = setInterval(function () {
       current += 22;
       if (current < 45) {
-        setProgress(current, "Detecting Firmware & Cache...", 1);
+        setProgress(current, "Auto Detecting Firmware...", 1);
       } else if (current < 80) {
         setProgress(current, "Loading Exploit Script...", 2);
       } else if (current < 100) {
@@ -247,33 +247,33 @@
 
   var uaFull = navigator.userAgent;
   var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-  var isPS4 = match !== null;
-  var fwVersion = isPS4 ? match[1] : "Unknown";
+  var fwVersion = match ? match[1] : "Unknown";
   var fwNum = parseFloat(fwVersion);
 
   function executeHostLogic() {
-    if (!isPS4) {
-      setProgress(100, "Unsupported Device", 1);
-      msgs.textContent = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-      return;
+    if (fwVersion !== "Unknown") {
+      msgs.innerHTML = 'Detected FW: <span style="color:#38bdf8;">' + fwVersion + '</span>';
+    } else {
+      msgs.textContent = "Loading GoldHEN... Please Wait";
     }
 
     if (window.applicationCache && window.applicationCache.status == "0") {
       if (fwNum == 5.05 || fwNum == 5.07) {
         window.location.replace("cache505.html");
+        return;
       } else if (fwNum >= 7.00 && fwNum <= 8.52) {
         window.location.replace("cache700.html");
+        return;
       } else if (fwNum >= 9.00 && fwNum <= 9.60) {
         window.location.replace("cache900.html");
+        return;
       } else if (fwNum >= 10.00 && fwNum <= 11.02) {
         window.location.replace("cachecss.html");
+        return;
       } else if (fwNum >= 11.50 && fwNum <= 14.02) {
         window.location.replace("cacheslopkit.html");
-      } else {
-        setProgress(100, "Unsupported Firmware", 1);
-        msgs.innerHTML = 'Unsupported Firmware: <span style="color:#f87171;">' + fwVersion + '</span>';
+        return;
       }
-      return;
     }
 
     var script = null;
@@ -319,9 +319,12 @@
       script.src = "slopkit/jb.js";
       script.onerror = onScriptError;
       document.head.appendChild(script);
-    } else {
-      setProgress(100, "Unsupported Firmware", 1);
-      msgs.innerHTML = 'Unsupported Firmware: <span style="color:#f87171;">' + fwVersion + '</span>';
+    } else if (!isNaN(fwNum)) {
+      script = document.createElement("script");
+      script.type = "module";
+      script.src = fwNum < 10.00 ? "900/alert.js" : (fwNum < 12.00 ? "slopkit/chain_lapse.js" : "slopkit/jb.js");
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
     }
   }
 
