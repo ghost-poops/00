@@ -1,51 +1,162 @@
 <!DOCTYPE html>
-<html><head>
-<title>PS4 Exploit Host by GamerHack</title>
-<link rel="stylesheet" href="style.css">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO GAMING - Multi FW</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #172038 0%, #090d16 75%);
+    color: #f4f7fb;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-watermark {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.045);
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+    transform: rotate(-14deg);
+    white-space: nowrap;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 520px;
+    padding: 36px 28px;
+    text-align: center;
+    background: rgba(16, 23, 41, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #38bdf8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  #msgs {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent);
+    margin: 20px 0 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #9fb0c8;
+    margin-bottom: 22px;
+  }
+
+  .btn-multi {
+    width: 100%;
+    padding: 18px 24px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #06101d;
+    background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(34, 211, 238, 0.28);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  }
+
+  .btn-multi:hover,
+  .btn-multi:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(34, 211, 238, 0.42);
+    filter: brightness(1.06);
+    outline: none;
+  }
+
+  .btn-multi:active {
+    transform: translateY(0);
+  }
+</style>
 </head>
 <body>
-<script>
-var histlength=history.length;history.go(-histlength 2);
-</script>
-<h1 id=msgs>PS4 Exploit Host by GamerHack</h1>
-<hr>
-<br>
-<div id=menu>
-<h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
-<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
-<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
-<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW GoldHEN </button></a>
-<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 6.72 FW v3.0 </button></a>
-<br>
-<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW GoldHEN </button></a>
-<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'"> 9.00 FW v3.0 </button></a>
-<br>
-<button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User&#8217;s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="location.replace('restore/index.html')"> Restore Host </button>
-<br>
-<button class="btn btn-onln" onmouseover="msgs.innerHTML='If you like my work you can support me with a donation.'" onmouseout="msgs.innerHTML='PS4 Exploit Host by GamerHack'" onclick="donations()" style="margin-top: 137px;margin-bottom: 77px;width: 468px;"> For Donations (Only in Cryptocurrencies) </button>
-<h1 style="margin-top: 78px;">Designed by:<a href="https://twitter.com/GamerHack93" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@GamerHack93</a>A special thanks to all the devs on the scene.</h1>
-</div>
-<div id=crypto>
-<h1 style="font-size: 18px;color: yellow;">Donate with Bitcoin (BTC):</h1>
-<img src="btc.jpg" width="150" height="150">
-<br>
-<h1 style="font-size: 18px;">bc1q6cnsykmvem6zgw8wag3ygee0jkhtxj6rkp2nrm</h1>
-<br>
-<h1 style="font-size: 18px;color: yellow;">Donate with Ethereum (ETH):</h1>
-<img src="eth.jpg" width="150" height="150">
-<h1 style="font-size: 18px;">0x7Ae1825ddE196925dB8B7832F436cA0eAeaF932c</h1>
-<button class="btn" onclick="load_menu()"> Return </button>
-</div>
-<script>
-function donations(){
-document.getElementById("crypto").style.display = "block";
-document.getElementById("menu").style.display = "none";
-}
 
-function load_menu(){
-document.getElementById("menu").style.display = "block";
-document.getElementById("crypto").style.display = "none";
-}
+<div class="bg-watermark" aria-hidden="true">ASO GAMING</div>
+
+<main class="container">
+  <div class="brand-tag">ASO GAMING</div>
+  <h1 id="msgs">PS4 Exploit Host - Multi FW</h1>
+  <div class="divider"></div>
+  <p class="subtitle">Select Multi Firmware to launch the exploit</p>
+
+  <button
+    class="btn-multi"
+    onmouseover="setMsg('PS4 GoldHEN Host - Auto Exploit Selection (Multi FW)')"
+    onmouseout="resetMsg()"
+    onfocus="setMsg('PS4 GoldHEN Host - Auto Exploit Selection (Multi FW)')"
+    onblur="resetMsg()"
+    onclick="location.replace('g2all/index.html')">
+    GoldHEN Multi FW
+  </button>
+</main>
+
+<script>
+  const defaultMsg = "PS4 Exploit Host - Multi FW";
+  const msgEl = document.getElementById("msgs");
+
+  function setMsg(text) {
+    msgEl.textContent = text;
+    msgEl.style.color = "#38bdf8";
+  }
+
+  function resetMsg() {
+    msgEl.textContent = defaultMsg;
+    msgEl.style.color = "#ffffff";
+  }
+
+  try {
+    var histlength = history.length;
+    if (histlength > 2) {
+      history.go(-(histlength + 2));
+    }
+  } catch (e) {}
 </script>
+
 </body>
 </html>
