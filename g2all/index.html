@@ -1,95 +1,330 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO GAMING - GoldHEN Multi FW</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #090e1a 0%, #111b33 55%, #070b14 100%);
+    color: #f8fafc;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-brand {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.04);
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+    transform: rotate(-14deg);
+    white-space: nowrap;
+    z-index: 0;
+  }
+
+  .panel {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 540px;
+    padding: 32px 26px;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  }
+
+  .brand-top {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #38bdf8;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 14px;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+    margin: 14px 0 20px;
+  }
+
+  #msgs {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #22d3ee);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 18px;
+  }
+
+  .steps-box {
+    text-align: left;
+    background: rgba(9, 14, 26, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .step-line {
+    padding: 4px 0;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, color 0.2s ease;
+  }
+
+  .step-line.active {
+    opacity: 1;
+    color: #38bdf8;
+    font-weight: 600;
+  }
+
+  .step-line.done {
+    opacity: 0.9;
+    color: #4ade80;
+  }
+
+  .footer-info {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+
+  .footer-info strong {
+    color: #ffffff;
+  }
+
+  .footer-info span {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body>
+
+<div class="bg-brand" aria-hidden="true">ASO GAMING</div>
+
+<main class="panel">
+  <div class="brand-top">ASO GAMING</div>
+  <h1 class="header-title">GoldHEN Multi FW Host</h1>
+  <div class="divider"></div>
+
+  <div id="msgs">Loading GoldHEN... Please Wait</div>
+
+  <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBox">
+    <div class="progress-bar" id="progBar"></div>
+  </div>
+
+  <div class="progress-info">
+    <span id="stepText">Checking Firmware...</span>
+    <span id="pctText">0%</span>
+  </div>
+
+  <div class="steps-box">
+    <div class="step-line" id="st1">1. Detecting Firmware &amp; Cache</div>
+    <div class="step-line" id="st2">2. Loading Exploit Script</div>
+    <div class="step-line" id="st3">3. Executing GoldHEN Payload</div>
+  </div>
+
+  <div class="footer-info">
+    <div><strong>ASO GAMING</strong></div>
+    <div><span>07708169202</span></div>
+  </div>
+</main>
+
 <script>
-var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
-var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
+  var msgs = document.getElementById("msgs");
+  var progBar = document.getElementById("progBar");
+  var progBox = document.getElementById("progBox");
+  var stepText = document.getElementById("stepText");
+  var pctText = document.getElementById("pctText");
 
-function onScriptError() {
-    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
-}
-
-if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
-    });
-} else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            window.location.replace("cache900.html");
-        } else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            window.location.replace("cachecss.html");
-        } else if (fwNum >= 11.50 && fwNum <= 14.02) {
-            window.location.replace("cacheslopkit.html");
-        } else {
-            document.addEventListener("DOMContentLoaded", () => {
-                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
-            });
-        }
-    } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
-            var script = document.createElement('script');
-            script.src = "505/exploit.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "700/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 9.00 && fwNum <= 9.60) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "900/alert.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 10.00 && fwNum <= 11.02) {
-            var script = document.createElement('script');
-            script.src = "css/main.js";
-            script.onerror = onScriptError;
-            script.onload = function () {
-                setTimeout(function () {
-                    doJb();
-                }, 500);
-            };
-            document.head.appendChild(script);
-        }
-        else if (fwNum == 11.50 || fwNum == 11.52) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/chain_lapse.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
-        else if (fwNum >= 12.00 && fwNum <= 14.02) {
-            var script = document.createElement('script');
-            script.type = 'module';
-            script.src = "slopkit/jb.js";
-            script.onerror = onScriptError;
-            document.head.appendChild(script);
-        }
+  function setProgress(pct, label, activeStep) {
+    var val = Math.min(100, Math.max(0, pct));
+    progBar.style.width = val + "%";
+    pctText.textContent = val + "%";
+    progBox.setAttribute("aria-valuenow", val);
+    if (label) {
+      stepText.textContent = label;
     }
-}
+
+    var s1 = document.getElementById("st1");
+    var s2 = document.getElementById("st2");
+    var s3 = document.getElementById("st3");
+
+    s1.className = "step-line" + (activeStep > 1 ? " done" : (activeStep === 1 ? " active" : ""));
+    s2.className = "step-line" + (activeStep > 2 ? " done" : (activeStep === 2 ? " active" : ""));
+    s3.className = "step-line" + (activeStep >= 3 ? (val >= 100 ? " done" : " active") : "");
+  }
+
+  function onScriptError() {
+    setProgress(100, "Error Loading Script", 3);
+    msgs.innerHTML = '<span style="color:#f87171;">Content not Found! Clear Browser Data and Re-Install Cache</span>';
+  }
+
+  function runGradualProgress(onDone) {
+    var current = 10;
+    setProgress(current, "Detecting Firmware & Cache...", 1);
+
+    var iv = setInterval(function () {
+      current += 22;
+      if (current < 45) {
+        setProgress(current, "Detecting Firmware & Cache...", 1);
+      } else if (current < 80) {
+        setProgress(current, "Loading Exploit Script...", 2);
+      } else if (current < 100) {
+        setProgress(current, "Executing GoldHEN Payload...", 3);
+      } else {
+        setProgress(100, "Ready", 3);
+        clearInterval(iv);
+        setTimeout(onDone, 120);
+      }
+    }, 90);
+  }
+
+  var uaFull = navigator.userAgent;
+  var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+  var isPS4 = match !== null;
+  var fwVersion = isPS4 ? match[1] : "Unknown";
+  var fwNum = parseFloat(fwVersion);
+
+  function executeHostLogic() {
+    if (!isPS4) {
+      setProgress(100, "Unsupported Device", 1);
+      msgs.textContent = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+      return;
+    }
+
+    if (window.applicationCache && window.applicationCache.status == "0") {
+      if (fwNum == 5.05 || fwNum == 5.07) {
+        window.location.replace("cache505.html");
+      } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        window.location.replace("cache700.html");
+      } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+        window.location.replace("cache900.html");
+      } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+        window.location.replace("cachecss.html");
+      } else if (fwNum >= 11.50 && fwNum <= 14.02) {
+        window.location.replace("cacheslopkit.html");
+      } else {
+        setProgress(100, "Unsupported Firmware", 1);
+        msgs.innerHTML = 'Unsupported Firmware: <span style="color:#f87171;">' + fwVersion + '</span>';
+      }
+      return;
+    }
+
+    var script = null;
+
+    if (fwNum == 5.05 || fwNum == 5.07) {
+      script = document.createElement("script");
+      script.src = "505/exploit.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+      script = document.createElement("script");
+      script.type = "module";
+      script.src = "700/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 9.00 && fwNum <= 9.60) {
+      script = document.createElement("script");
+      script.type = "module";
+      script.src = "900/alert.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 10.00 && fwNum <= 11.02) {
+      script = document.createElement("script");
+      script.src = "css/main.js";
+      script.onerror = onScriptError;
+      script.onload = function () {
+        setTimeout(function () {
+          if (typeof doJb === "function") {
+            doJb();
+          }
+        }, 500);
+      };
+      document.head.appendChild(script);
+    } else if (fwNum == 11.50 || fwNum == 11.52) {
+      script = document.createElement("script");
+      script.type = "module";
+      script.src = "slopkit/chain_lapse.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else if (fwNum >= 12.00 && fwNum <= 14.02) {
+      script = document.createElement("script");
+      script.type = "module";
+      script.src = "slopkit/jb.js";
+      script.onerror = onScriptError;
+      document.head.appendChild(script);
+    } else {
+      setProgress(100, "Unsupported Firmware", 1);
+      msgs.innerHTML = 'Unsupported Firmware: <span style="color:#f87171;">' + fwVersion + '</span>';
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    runGradualProgress(executeHostLogic);
+  });
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
 </body>
 </html>
