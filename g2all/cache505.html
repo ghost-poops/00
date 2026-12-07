@@ -1,23 +1,214 @@
 <!DOCTYPE html>
-<html manifest="505.manifest">
+<html manifest="505.manifest" lang="en">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO GAMING - Offline Cache</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #090e1a 0%, #111b33 55%, #070b14 100%);
+    color: #f8fafc;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-brand {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.04);
+    text-transform: uppercase;
+    user-select: none;
+    pointer-events: none;
+    transform: rotate(-14deg);
+    white-space: nowrap;
+    z-index: 0;
+  }
+
+  .panel {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    max-width: 520px;
+    padding: 32px 26px;
+    text-align: center;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  }
+
+  .brand-top {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #38bdf8;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+    margin: 16px 0 22px;
+  }
+
+  #msgs {
+    font-size: 21px;
+    font-weight: 700;
+    color: #ffffff;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.35;
+    margin-bottom: 18px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 11px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #22d3ee);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+  }
+
+  .footer-info {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 14px;
+    font-size: 14px;
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+
+  .footer-info strong {
+    color: #ffffff;
+  }
+
+  .footer-info span {
+    color: #38bdf8;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body>
+
+<div class="bg-brand" aria-hidden="true">ASO GAMING</div>
+
+<main class="panel">
+  <div class="brand-top">ASO GAMING</div>
+  <h1 class="header-title">Offline Cache Installer</h1>
+  <div class="divider"></div>
+
+  <div id="msgs">Starting Cache Installation...</div>
+
+  <div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progBox">
+    <div class="progress-bar" id="progBar"></div>
+  </div>
+
+  <div class="progress-info">
+    <span id="cacheStatus">Preparing Cache</span>
+    <span id="pctText">0%</span>
+  </div>
+
+  <div class="footer-info">
+    <div><strong>ASO GAMING</strong></div>
+    <div><span>07708169202</span></div>
+  </div>
+</main>
+
 <script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
-window.applicationCache.addEventListener("progress",DLProgress,false);
-window.applicationCache.oncached=function(e){DisplayCacheProgress();};
-window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+  try {
+    history.replaceState(null, null, "index.html");
+    var histlength = history.length;
+    if (histlength > 0) {
+      history.go(-histlength);
+    }
+  } catch (e) {}
+
+  var msgsEl = document.getElementById("msgs");
+  var progBar = document.getElementById("progBar");
+  var progBox = document.getElementById("progBox");
+  var pctText = document.getElementById("pctText");
+  var cacheStatus = document.getElementById("cacheStatus");
+
+  function updateBar(pct, stateLabel) {
+    var val = Math.min(100, Math.max(0, pct));
+    progBar.style.width = val + "%";
+    pctText.textContent = val + "%";
+    progBox.setAttribute("aria-valuenow", val);
+    if (stateLabel) {
+      cacheStatus.textContent = stateLabel;
+    }
+  }
+
+  function DLProgress(e) {
+    var percent = e.total ? Math.round((e.loaded / e.total) * 100) : 0;
+    updateBar(percent, "Downloading Cache Files...");
+    msgsEl.textContent = "Installing Offline Cache: " + percent + "%";
+  }
+
+  function DisplayCacheProgress() {
+    updateBar(100, "Cache Installed");
+    msgsEl.innerHTML = '<span style="color:#4ade80;">Cache Installed Successfully ✔</span>';
+    setTimeout(function () {
+      msgsEl.textContent = "Now Close And Re-Open Your Browser ...";
+    }, 1500);
+  }
+
+  if (window.applicationCache) {
+    window.applicationCache.addEventListener("progress", DLProgress, false);
+    window.applicationCache.oncached = function () {
+      DisplayCacheProgress();
+    };
+    window.applicationCache.onupdateready = function () {
+      DisplayCacheProgress();
+    };
+    window.applicationCache.onerror = function () {
+      cacheStatus.textContent = "Cache Error";
+      msgsEl.innerHTML = '<span style="color:#f87171;">Error Installing Cache! - Clear and Re-Open Your Browser ...</span>';
+    };
+  }
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
 </body>
 </html>
